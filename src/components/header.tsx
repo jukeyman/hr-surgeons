@@ -143,6 +143,13 @@ export default function Header() {
           >
             Answer Engine FAQ
           </Link>
+
+          <Link 
+            href="/calculator" 
+            className={`hover:text-white transition-colors py-2 ${isActive('/calculator') ? 'text-teal-400 font-bold' : ''}`}
+          >
+            EBITDA Leakage Tool
+          </Link>
         </nav>
 
         {/* Primary Call Action Button */}
@@ -225,6 +232,13 @@ export default function Header() {
               className={`hover:text-white py-2 ${isActive('/faq') ? 'text-teal-400' : ''}`}
             >
               Answer Engine FAQ
+            </Link>
+
+            <Link 
+              href="/calculator" 
+              className={`hover:text-white py-2 ${isActive('/calculator') ? 'text-teal-400' : ''}`}
+            >
+              EBITDA Leakage Tool
             </Link>
           </div>
 

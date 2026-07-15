@@ -52,6 +52,7 @@ export default function Footer() {
             <li><Link href="/services/retainers" className="hover:text-white transition-colors">Portco EBITDA retainer services</Link></li>
             <li><Link href="/services/coaching" className="hover:text-white transition-colors">Leadership accountability coaching</Link></li>
             <li><Link href="/#scorecard" className="hover:text-white transition-colors">Workplace HR Risk scorecard</Link></li>
+            <li><Link href="/calculator" className="hover:text-white transition-colors">EBITDA Risk Leakage Calculator</Link></li>
           </ul>
         </div>
 
