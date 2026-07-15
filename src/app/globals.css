@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: #090D16;
+    --foreground: #F8FAFC;
+    --primary: #0D9488;
+    --primary-glow: rgba(13, 148, 136, 0.15);
+    --secondary: #06B6D4;
+    --secondary-glow: rgba(6, 182, 212, 0.15);
+    --accent: #F43F5E;
+    --card: #111827;
+    --border: #1F2937;
+    --card-glow: rgba(17, 24, 39, 0.95);
+    --sage-green: #9ec3be;
+    --sage-text: #2a5c5d;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.Outfit {
+  font-family: var(--font-outfit), sans-serif;
+}
+
+.Cormorant {
+  font-family: var(--font-cormorant), serif;
+}
+
+.bg-signature-sage {
+  background-color: var(--sage-green);
+}
+
+.text-signature-sage {
+  color: var(--sage-green);
+}
+
+.text-signature-sage-dark {
+  color: var(--sage-text);
+}
+
+.border-signature-sage {
+  border-color: rgba(158, 195, 190, 0.25);
+}
+
+
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090D16;
+}
+::-webkit-scrollbar-thumb {
+  background: #1F2937;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0D9488;
+}
+
+/* Glowing glassmorphism utilities */
+.glass-panel {
+  background: rgba(17, 24, 39, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel-teal {
+  background: rgba(17, 24, 39, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(13, 148, 136, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(13, 148, 136, 0.05);
+}
+
+.glow-text-teal {
+  text-shadow: 0 0 15px rgba(13, 148, 136, 0.5);
+}
+
+.glow-text-cyan {
+  text-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+}
+
+/* Smooth keyframes for custom surgical scan lines */
+@keyframes scanning {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.scan-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.4), transparent);
+  animation: scanning 3s linear infinite;
+  pointer-events: none;
+}
