@@ -1,7 +1,8 @@
 "use client";
 
 import React from 'react';
-import { Check, Shield, TrendingUp, Zap, Star, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import { Check, Shield, TrendingUp, Zap, ArrowRight } from 'lucide-react';
 
 export default function ServicePackages() {
   return (
@@ -11,7 +12,7 @@ export default function ServicePackages() {
         <h3 className="text-4xl md:text-5xl font-extrabold text-white Outfit tracking-tight">
           Outcome-Based <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-400 glow-text-teal">Consulting Solutions</span>
         </h3>
-        <p className="text-slate-400 text-lg leading-relaxed">
+        <p className="text-slate-400 text-lg leading-relaxed font-medium">
           Forget basic hourly billing. We provide high-impact, board-ready packaging with transparent outcomes that align with your organizational goals.
         </p>
       </div>
@@ -31,7 +32,7 @@ export default function ServicePackages() {
               </div>
             </div>
 
-            <p className="text-slate-400 text-sm leading-relaxed">
+            <p className="text-slate-400 text-sm leading-relaxed font-medium">
               Fully independent, third-party workplace investigation protocol to insulate the Board, General Counsel, and PE Sponsors from liability during serious employee claims.
             </p>
 
@@ -40,7 +41,7 @@ export default function ServicePackages() {
               <span className="text-slate-500 font-semibold text-sm">/ starting flat fee</span>
             </div>
 
-            <ul className="space-y-3.5">
+            <ul className="space-y-3.5 font-medium">
               {[
                 'Digital communications & evidence audit',
                 'Multi-round witness recorded interviews',
@@ -58,15 +59,13 @@ export default function ServicePackages() {
           </div>
 
           <div className="pt-8">
-            <a
-              href="https://linkinbio.rickjefferson.com/"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href="/services/investigations"
               className="w-full py-3.5 rounded-xl font-bold bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 border border-slate-800"
             >
               Order Protocol Service
               <ArrowRight className="w-4 h-4" />
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -87,7 +86,7 @@ export default function ServicePackages() {
               </div>
             </div>
 
-            <p className="text-slate-300 text-sm leading-relaxed">
+            <p className="text-slate-300 text-sm leading-relaxed font-medium">
               Ongoing fractional Employee Relations Director support for Private Equity firms looking to protect deal margins and manage human risk in multi-state portfolios.
             </p>
 
@@ -96,7 +95,7 @@ export default function ServicePackages() {
               <span className="text-slate-400 font-semibold text-sm">/ month retainer</span>
             </div>
 
-            <ul className="space-y-3.5">
+            <ul className="space-y-3.5 font-medium">
               {[
                 'Surgical ER Risk Audit of policies',
                 'Manager SOS emergency advisory SLA',
@@ -114,15 +113,13 @@ export default function ServicePackages() {
           </div>
 
           <div className="pt-8">
-            <a
-              href="https://linkinbio.rickjefferson.com/"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href="/services/retainers"
               className="w-full py-3.5 rounded-xl font-bold bg-teal-500 text-white hover:bg-teal-600 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 border border-teal-400/20 shadow-lg shadow-teal-500/10"
             >
               Partner with Us
               <ArrowRight className="w-4 h-4" />
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -139,7 +136,7 @@ export default function ServicePackages() {
               </div>
             </div>
 
-            <p className="text-slate-400 text-sm leading-relaxed">
+            <p className="text-slate-400 text-sm leading-relaxed font-medium">
               A highly-intensive 4-week cohort sprint designed for SaaS founders and healthcare systems with young, first-time, or technical leaders.
             </p>
 
@@ -148,7 +145,7 @@ export default function ServicePackages() {
               <span className="text-slate-500 font-semibold text-sm">/ flat program fee</span>
             </div>
 
-            <ul className="space-y-3.5">
+            <ul className="space-y-3.5 font-medium">
               {[
                 'Standard progressive discipline framework',
                 '2 Live manager feedback workshops',
@@ -166,15 +163,13 @@ export default function ServicePackages() {
           </div>
 
           <div className="pt-8">
-            <a
-              href="https://linkinbio.rickjefferson.com/"
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href="/services/coaching"
               className="w-full py-3.5 rounded-xl font-bold bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors flex items-center justify-center gap-2 border border-slate-800"
             >
               Deploy Cohort Sprint
               <ArrowRight className="w-4 h-4" />
-            </a>
+            </Link>
           </div>
         </div>
 

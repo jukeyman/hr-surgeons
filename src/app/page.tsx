@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Shield, ChevronDown, Check, Menu, X, Calendar, Phone, HelpCircle, Users, ExternalLink, ArrowRight, Award } from 'lucide-react';
+import { Shield, ChevronDown, Check, Phone, HelpCircle, ArrowRight, Award, ArrowUpRight } from 'lucide-react';
 import JsonLd from '@/components/json-ld';
 import HrRiskScorecard from '@/components/hr-risk-scorecard';
 import ServicePackages from '@/components/service-packages';
@@ -10,7 +10,6 @@ import CaseStudies from '@/components/case-studies';
 import Logo from '@/components/logo';
 
 export default function MainPage() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
   const faqs = [
@@ -37,99 +36,11 @@ export default function MainPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090D16] text-[#F8FAFC] font-sans antialiased selection:bg-teal-500 selection:text-white">
+    <div className="min-h-screen bg-[#090D16] text-[#F8FAFC]">
       <JsonLd />
 
-      {/* FIXED NAVIGATION */}
-      <header className="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-slate-800/80">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3">
-            <Logo variant="text-only" />
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
-            <a href="#scorecard" className="hover:text-teal-400 transition-colors">Risk Scorecard</a>
-            <a href="#services" className="hover:text-teal-400 transition-colors">Services</a>
-            <a href="#founder" className="hover:text-teal-400 transition-colors">Meet the Founder</a>
-            <a href="#cases" className="hover:text-teal-400 transition-colors">Case Files</a>
-            <a href="#faq" className="hover:text-teal-400 transition-colors">FAQ</a>
-          </nav>
-
-          <div className="hidden md:flex items-center gap-4">
-            <a
-              href="https://linkinbio.rickjefferson.com/"
-              target="_blank"
-              rel="noreferrer"
-              className="px-5 py-2.5 rounded-xl text-sm font-bold bg-teal-500 text-white hover:bg-teal-600 transition-colors flex items-center gap-2 border border-teal-400/20 shadow-lg shadow-teal-500/10 cursor-pointer"
-            >
-              <Calendar className="w-4 h-4" />
-              Book Diagnostic
-            </a>
-          </div>
-
-          {/* Mobile Menu Trigger */}
-          <button
-            onClick={() => setMobileMenuOpen(prev => !prev)}
-            className="md:hidden p-2 text-slate-400 hover:text-white transition-colors cursor-pointer"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-
-        {/* Mobile Dropdown */}
-        {mobileMenuOpen && (
-          <div className="md:hidden glass-panel border-t border-slate-800/80 px-6 py-8 space-y-6 flex flex-col absolute top-20 left-0 right-0 bg-[#090D16]/95">
-            <a
-              href="#scorecard"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-lg font-bold text-slate-300 hover:text-white transition-colors"
-            >
-              Risk Scorecard
-            </a>
-            <a
-              href="#services"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-lg font-bold text-slate-300 hover:text-white transition-colors"
-            >
-              Services
-            </a>
-            <a
-              href="#founder"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-lg font-bold text-slate-300 hover:text-white transition-colors"
-            >
-              Meet the Founder
-            </a>
-            <a
-              href="#cases"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-lg font-bold text-slate-300 hover:text-white transition-colors"
-            >
-              Case Files
-            </a>
-            <a
-              href="#faq"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-lg font-bold text-slate-300 hover:text-white transition-colors"
-            >
-              FAQ
-            </a>
-            <a
-              href="https://linkinbio.rickjefferson.com/"
-              target="_blank"
-              rel="noreferrer"
-              className="py-3.5 rounded-xl font-bold bg-teal-500 text-white hover:bg-teal-600 transition-colors text-center border border-teal-400/20 flex items-center justify-center gap-2"
-            >
-              <Calendar className="w-5 h-5" />
-              Book Diagnostic
-            </a>
-          </div>
-        )}
-      </header>
-
       {/* HERO SECTION */}
-      <section className="relative pt-40 pb-20 px-4 md:px-8 overflow-hidden bg-radial-gradient">
+      <section className="relative pt-32 pb-20 px-4 md:px-8 overflow-hidden bg-radial-gradient">
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-teal-500/5 blur-[120px] rounded-full pointer-events-none" />
         <div className="absolute top-1/3 left-1/4 w-[400px] h-[400px] bg-cyan-500/5 blur-[120px] rounded-full pointer-events-none" />
 
@@ -143,28 +54,29 @@ export default function MainPage() {
             Surgical Employee Relations & <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-emerald-400 to-cyan-400 glow-text-teal">Workplace Investigations</span>
           </h1>
 
-          <p className="text-slate-400 text-xl leading-relaxed max-w-3xl mx-auto">
-            We diagnose and fix the critical human-risk liabilities hiding in your portfolio acquisitions and corporate infrastructure—protecting your EBITDA, reducing voluntary attrition, and insulating sponsors from liability.
+          <p className="text-slate-400 text-xl leading-relaxed max-w-3xl mx-auto font-medium">
+            We diagnose and fix critical human-risk liabilities hiding in your portfolio acquisitions and corporate infrastructure—protecting your EBITDA, reducing voluntary attrition, and insulating sponsors from board-level liability.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <a
               href="#scorecard"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-lg bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white transition-colors flex items-center justify-center gap-2 border border-teal-400/20 shadow-lg shadow-teal-500/10 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-lg bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white transition-all flex items-center justify-center gap-2 border border-teal-400/20 shadow-lg shadow-teal-500/10 hover:scale-[1.01] active:scale-[0.99] cursor-pointer"
             >
               Analyze Your HR Risk
-              <ChevronDown className="w-5 h-5" />
+              <ChevronDown className="w-5 h-5 animate-bounce" />
             </a>
-            <a
-              href="#services"
-              className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            <Link
+              href="/services"
+              className="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-all flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99]"
             >
               Explore Core Services
-            </a>
+              <ArrowRight className="w-5 h-5" />
+            </Link>
           </div>
 
           {/* Differentiators list */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-16 text-left">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-16 text-left">
             {[
               { title: "20+ Years Experience", desc: "Corporate HR & ER Leadership" },
               { title: "Board-Level Defensible", desc: "Sovereign investigation reports" },
@@ -172,7 +84,7 @@ export default function MainPage() {
               { title: "PE-Backed Specialists", desc: "EBITDA & deal margin protection" }
             ].map((item, i) => (
               <div key={i} className="p-5 rounded-2xl bg-slate-950/40 border border-slate-800/80 space-y-1 hover:border-slate-700 transition-colors">
-                <div className="text-teal-400 font-extrabold text-lg flex items-center gap-1.5 Outfit">
+                <div className="text-teal-400 font-extrabold text-base flex items-center gap-1.5 Outfit">
                   <Check className="w-4 h-4 text-emerald-500" />
                   {item.title}
                 </div>
@@ -184,13 +96,24 @@ export default function MainPage() {
       </section>
 
       {/* SCORECARD INTERACTIVE FORM */}
-      <section id="scorecard" className="py-20 border-t border-slate-900/60 bg-slate-950/20">
+      <section id="scorecard" className="py-20 border-t border-slate-900/60 bg-slate-950/20 scroll-mt-20">
         <HrRiskScorecard />
       </section>
 
       {/* CORE OUTCOME SERVICES */}
-      <section id="services" className="py-20 border-t border-slate-900/60">
-        <ServicePackages />
+      <section id="services" className="py-20 border-t border-slate-900/60 scroll-mt-20">
+        <div className="relative">
+          <ServicePackages />
+          <div className="text-center mt-8 relative z-10">
+            <Link 
+              href="/services" 
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white font-bold transition-all hover:scale-[1.01]"
+            >
+              View Full Service Portfolio
+              <ArrowUpRight className="w-4 h-4 text-teal-400" />
+            </Link>
+          </div>
+        </div>
       </section>
 
       {/* NEW SECTION: MEET THE FOUNDER */}
@@ -241,7 +164,7 @@ export default function MainPage() {
                 </p>
               </div>
 
-              <div className="space-y-4 text-slate-300 leading-relaxed text-sm md:text-base">
+              <div className="space-y-4 text-slate-300 leading-relaxed text-sm md:text-base font-medium">
                 <p>
                   Most HR consultants focus primarily on basic administrative compliance. At Human Resource Surgeons LLC, we take a fundamentally different approach. We believe that critical workforce issues should be addressed strategically and decisively before they turn into costly legal battles.
                 </p>
@@ -249,7 +172,7 @@ export default function MainPage() {
                 {/* Verbatim differentiator statement in a beautiful callout */}
                 <div className="p-6 rounded-2xl bg-[#9ec3be]/5 border border-[#9ec3be]/10 text-slate-200">
                   <p className="font-semibold text-teal-400 text-xs uppercase tracking-wider mb-2">How We Differ:</p>
-                  <p className="italic font-medium text-slate-300">
+                  <p className="italic font-medium text-slate-300 text-sm md:text-base leading-relaxed">
                     &ldquo;Most HR consultants focus on compliance. I help leaders address employee relations issues before they become legal issues, coach managers to improve performance and accountability, and create cultures where employees want to stay and perform at their best. I possess 20+ years of HR leadership, employee relations, performance management, and engagement experience and can often quickly diagnose and provide effective solutions.&rdquo;
                   </p>
                 </div>
@@ -262,20 +185,18 @@ export default function MainPage() {
               <div className="flex flex-wrap gap-4 pt-4">
                 <a
                   href="tel:+19729210133"
-                  className="px-6 py-3 rounded-xl font-bold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-all flex items-center gap-2"
+                  className="px-6 py-3 rounded-xl font-bold bg-slate-900 border border-slate-800 text-slate-300 hover:text-white transition-all flex items-center gap-2 hover:scale-[1.01]"
                 >
                   <Phone className="w-4 h-4 text-teal-400" />
                   Direct line: 972-921-0133
                 </a>
-                <a
-                  href="https://linkinbio.rickjefferson.com/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="px-6 py-3 rounded-xl font-bold bg-teal-500 text-white hover:bg-teal-600 transition-all flex items-center gap-2 border border-teal-400/20 shadow-lg shadow-teal-500/10"
+                <Link
+                  href="/contact"
+                  className="px-6 py-3 rounded-xl font-bold bg-teal-500 text-white hover:bg-teal-600 transition-all flex items-center gap-2 border border-teal-400/20 shadow-lg shadow-teal-500/10 hover:scale-[1.01]"
                 >
                   Book 1:1 Diagnostic Call
                   <ArrowRight className="w-4 h-4" />
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -285,18 +206,27 @@ export default function MainPage() {
       </section>
 
       {/* CLINICAL CASE STUDIES */}
-      <section id="cases" className="py-20 border-t border-slate-900/60 bg-slate-950/20">
+      <section id="cases" className="py-20 border-t border-slate-900/60 bg-slate-950/20 scroll-mt-20">
         <CaseStudies />
+        <div className="text-center mt-6">
+          <Link 
+            href="/case-studies" 
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white font-bold transition-all hover:scale-[1.01]"
+          >
+            Explore All Clinical Case Charts
+            <ArrowUpRight className="w-4 h-4 text-teal-400" />
+          </Link>
+        </div>
       </section>
 
       {/* FAQ SECTION (AEO KEYWORD TARGETING) */}
-      <section id="faq" className="w-full max-w-4xl mx-auto py-20 px-4 scroll-mt-24">
+      <section id="faq" className="w-full max-w-4xl mx-auto py-20 px-4 scroll-mt-20">
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-4">
           <h2 className="text-sm uppercase tracking-widest font-extrabold text-teal-400">Search FAQ Directory</h2>
           <h3 className="text-4xl font-extrabold text-white Outfit tracking-tight">
             Answer Engine <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-cyan-400 glow-text-teal">Optimizations</span>
           </h3>
-          <p className="text-slate-400 text-lg leading-relaxed">
+          <p className="text-slate-400 text-lg leading-relaxed font-medium">
             Our responses are structured to provide immediate, definitive, and authoritative value to corporate partners and crawlers alike.
           </p>
         </div>
@@ -322,75 +252,23 @@ export default function MainPage() {
                 />
               </button>
               {activeFaq === i && (
-                <p className="mt-4 text-slate-400 text-sm md:text-base leading-relaxed pl-8 border-l-2 border-teal-500/20 transition-all duration-300">
+                <p className="mt-4 text-slate-400 text-sm md:text-base leading-relaxed pl-8 border-l-2 border-teal-500/20 transition-all duration-300 font-medium">
                   {faq.a}
                 </p>
               )}
             </div>
           ))}
         </div>
+        <div className="text-center mt-12">
+          <Link 
+            href="/faq" 
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white font-bold transition-all hover:scale-[1.01]"
+          >
+            Access AEO Knowledge Directory
+            <ArrowUpRight className="w-4 h-4 text-teal-400" />
+          </Link>
+        </div>
       </section>
-
-      {/* FOOTER & CTA */}
-      <footer className="border-t border-slate-900 bg-slate-950/80 py-16 px-4 md:px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 border-b border-slate-800 pb-12 mb-12">
-          
-          <div className="md:col-span-5 space-y-6">
-            <Link href="/" className="flex items-center gap-3">
-              <Logo variant="text-only" />
-            </Link>
-            <p className="text-slate-400 text-sm leading-relaxed max-w-sm">
-              Helping leaders build accountability, engagement, and high-performing teams with certified corporate-risk mitigation and strategic diagnostic assessments.
-            </p>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-slate-500 text-sm font-semibold">
-              <a href="tel:+19729210133" className="hover:text-white flex items-center gap-1.5 transition-colors">
-                <Phone className="w-4 h-4 text-teal-400" />
-                972-921-0133
-              </a>
-              <span className="hidden sm:inline">•</span>
-              <a
-                href="https://www.linkedin.com/company/104843947/"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-white flex items-center gap-1.5 transition-colors"
-              >
-                LinkedIn Page
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </div>
-
-          <div className="md:col-span-3 space-y-4">
-            <h5 className="font-bold text-white text-sm uppercase tracking-wider">Service Sectors</h5>
-            <ul className="space-y-2 text-slate-400 text-sm">
-              <li><a href="#cases" className="hover:text-white transition-colors">Private Equity Portfolios</a></li>
-              <li><a href="#cases" className="hover:text-white transition-colors">Healthcare & Clinical Networks</a></li>
-              <li><a href="#cases" className="hover:text-white transition-colors">Medical Device Companies</a></li>
-              <li><a href="#cases" className="hover:text-white transition-colors">SaaS & Technology Startups</a></li>
-            </ul>
-          </div>
-
-          <div className="md:col-span-4 space-y-4">
-            <h5 className="font-bold text-white text-sm uppercase tracking-wider">Strategic Solutions</h5>
-            <ul className="space-y-2 text-slate-400 text-sm">
-              <li><a href="#services" className="hover:text-white transition-colors">Board workplace investigations</a></li>
-              <li><a href="#services" className="hover:text-white transition-colors">Portco EBITDA retainer services</a></li>
-              <li><a href="#services" className="hover:text-white transition-colors">Leadership accountability coaching</a></li>
-              <li><a href="#scorecard" className="hover:text-white transition-colors">Workplace HR Risk scorecard</a></li>
-            </ul>
-          </div>
-
-        </div>
-
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-slate-500 font-semibold">
-          <p>© 2026 HR Surgeons. All Rights Reserved. Branded for Rick Jefferson | RJ Business Solutions.</p>
-          <div className="flex items-center gap-6">
-            <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="/compliance" className="hover:text-white transition-colors">Regulatory & HIPAA Compliance</Link>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }

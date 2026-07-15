@@ -29,6 +29,9 @@ export const metadata: Metadata = {
 };
 
 
+import Header from '@/components/header';
+import Footer from '@/components/footer';
+
 export default function RootLayout({
   children,
 }: {
@@ -36,8 +39,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable} ${cormorant.variable}`}>
-      <body className="antialiased selection:bg-teal-500 selection:text-white">
-        {children}
+      <body className="antialiased selection:bg-teal-500 selection:text-white flex flex-col min-h-screen">
+        <Header />
+        <main className="flex-grow">
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );
